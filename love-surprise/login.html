@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk Admin</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+<div class="login-shell">
+  <form class="login-card" id="login-form">
+    <div class="icon">🔐</div>
+    <h1>Admin</h1>
+    <p>Masuk untuk mengedit foto, kenangan, surat, dan playlist.</p>
+
+    <div class="field" style="text-align:left;">
+      <label for="password-input">Password</label>
+      <input type="password" id="password-input" placeholder="Masukkan password" required autofocus>
+    </div>
+
+    <div class="login-error" id="login-error"></div>
+    <button type="submit" class="btn" style="width:100%;">Masuk</button>
+
+    <div class="default-pass-note">
+      Password default: <strong>sayang123</strong> — ganti di tab Pengaturan setelah masuk.
+    </div>
+    <p style="margin-top:16px;"><a href="index.html" class="back-link" style="display:inline-flex;">← Kembali ke halaman utama</a></p>
+  </form>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/login.js"></script>
+</body>
+</html>

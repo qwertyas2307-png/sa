@@ -1,0 +1,10 @@
+/* =========================================================
+   GALLERY PAGE — layout wrapper around the orbit engine
+   ========================================================= */
+
+.gallery-hint{
+  text-align:center;
+  color:var(--ink-soft);
+  font-size:.85rem;
+  margin-bottom:22px;
+}

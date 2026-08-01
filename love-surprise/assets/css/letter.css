@@ -1,0 +1,52 @@
+/* =========================================================
+   LETTER PAGE
+   ========================================================= */
+
+.letter-wrap{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:480px;
+}
+
+.envelope-seal{
+  text-align:center;
+  cursor:pointer;
+  padding:60px 20px;
+  background:var(--surface-solid);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-sm);
+  transition:transform .3s var(--ease-soft), box-shadow .3s;
+}
+.envelope-seal:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); }
+.envelope-seal .seal-icon{ font-size:3.4rem; margin-bottom:14px; }
+.envelope-seal p{ color:var(--ink-soft); font-size:.92rem; }
+
+.letter-paper{
+  display:none;
+  background:var(--surface-solid);
+  border:1px solid var(--border-soft);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-md);
+  padding:34px 30px;
+  white-space:pre-line;
+  line-height:1.9;
+  color:var(--ink);
+  font-size:.98rem;
+  animation:unfold .5s var(--ease-soft);
+}
+.letter-paper.open{ display:block; }
+
+@keyframes unfold{
+  from{ opacity:0; transform:translateY(10px) scale(.98); }
+  to{ opacity:1; transform:translateY(0) scale(1); }
+}
+
+.letter-signature{
+  margin-top:22px;
+  font-family:var(--font-display);
+  font-size:1.7rem;
+  color:var(--blush-600);
+  text-align:right;
+}

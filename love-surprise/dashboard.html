@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="dash-shell">
+  <div class="dash-topbar">
+    <div class="brand">Dashboard 💌</div>
+    <div class="actions">
+      <a href="index.html" class="btn ghost small-btn" target="_blank" rel="noopener">Lihat Situs ↗</a>
+      <button class="btn small-btn" id="logout-btn">Keluar</button>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <nav class="dash-tabs" id="dash-tabs">
+      <div class="dash-tab active" data-tab="settings">⚙️ Pengaturan</div>
+      <div class="dash-tab" data-tab="photos">📸 Foto</div>
+      <div class="dash-tab" data-tab="timeline">🕰️ Kenangan</div>
+      <div class="dash-tab" data-tab="letter">💌 Surat</div>
+      <div class="dash-tab" data-tab="playlist">🎵 Playlist</div>
+    </nav>
+
+    <div class="dash-panel">
+
+      <!-- SETTINGS -->
+      <section class="dash-section active" id="section-settings">
+        <h2>Pengaturan Umum</h2>
+        <p class="panel-desc">Judul, kutipan, dan nama yang tampil di halaman utama.</p>
+
+        <div class="field">
+          <label for="set-heroTitle">Judul Halaman Utama</label>
+          <input type="text" id="set-heroTitle">
+        </div>
+        <div class="field">
+          <label for="set-heroQuote">Kutipan Pembuka</label>
+          <input type="text" id="set-heroQuote">
+        </div>
+        <div class="field">
+          <label for="set-partnerName">Nama Panggilan Pasangan</label>
+          <input type="text" id="set-partnerName">
+          <div class="field-hint">Dipakai di halaman splash / sambutan.</div>
+        </div>
+        <div class="field">
+          <label for="set-password">Password Admin</label>
+          <input type="text" id="set-password">
+          <div class="field-hint">Simpan baik-baik — dipakai untuk masuk ke dashboard ini.</div>
+        </div>
+
+        <div class="save-bar">
+          <button class="btn" id="save-settings">Simpan Pengaturan</button>
+        </div>
+      </section>
+
+      <!-- PHOTOS -->
+      <section class="dash-section" id="section-photos">
+        <h2>Galeri Foto</h2>
+        <p class="panel-desc">Unggah foto atau biarkan kosong untuk memakai emoji sebagai placeholder.</p>
+        <div id="photos-list"></div>
+        <button class="add-row-btn" id="add-photo">+ Tambah Foto</button>
+        <div class="save-bar">
+          <button class="btn" id="save-photos">Simpan Galeri</button>
+        </div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section class="dash-section" id="section-timeline">
+        <h2>Kenangan / Linimasa</h2>
+        <p class="panel-desc">Momen-momen penting, diurutkan otomatis berdasarkan tanggal.</p>
+        <div id="timeline-list-admin"></div>
+        <button class="add-row-btn" id="add-timeline">+ Tambah Kenangan</button>
+        <div class="save-bar">
+          <button class="btn" id="save-timeline">Simpan Kenangan</button>
+        </div>
+      </section>
+
+      <!-- LETTER -->
+      <section class="dash-section" id="section-letter">
+        <h2>Surat Cinta</h2>
+        <p class="panel-desc">Isi surat yang akan tampil setelah amplop dibuka.</p>
+        <div class="field">
+          <label for="letter-body-input">Isi Surat</label>
+          <textarea id="letter-body-input" rows="10"></textarea>
+        </div>
+        <div class="field">
+          <label for="letter-sig-input">Tanda Tangan</label>
+          <input type="text" id="letter-sig-input">
+        </div>
+        <div class="save-bar">
+          <button class="btn" id="save-letter">Simpan Surat</button>
+        </div>
+      </section>
+
+      <!-- PLAYLIST -->
+      <section class="dash-section" id="section-playlist">
+        <h2>Playlist</h2>
+        <p class="panel-desc">Tempel URL audio (mp3) yang sudah kamu hosting, atau unggah file kecil langsung.</p>
+        <div id="playlist-list-admin"></div>
+        <button class="add-row-btn" id="add-song">+ Tambah Lagu</button>
+        <div class="save-bar">
+          <button class="btn" id="save-playlist">Simpan Playlist</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

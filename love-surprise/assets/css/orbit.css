@@ -1,0 +1,141 @@
+/* =========================================================
+   ORBIT ENGINE — floating photo bubbles
+   Used by gallery.html (scatter mode) and pages/orbit.html
+   (circle mode). Positions are set inline via orbit.js.
+   ========================================================= */
+
+.orbit-stage{
+  position:relative;
+  width:100%;
+  max-width:640px;
+  height:64vh;
+  min-height:380px;
+  margin:0 auto;
+}
+
+.orbit-center{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  font-size:1.6rem;
+  opacity:.5;
+  z-index:1;
+}
+
+.photo-bubble{
+  position:absolute;
+  width:var(--bubble-size, 92px);
+  height:calc(var(--bubble-size, 92px) * 1.15);
+  border-radius:50% / 46%;
+  overflow:hidden;
+  background:linear-gradient(160deg, var(--blush-200), var(--blush-400));
+  border:3px solid #fff;
+  box-shadow:0 0 0 3px var(--blush-300), 0 14px 26px rgba(242,79,119,.28);
+  cursor:pointer;
+  z-index:2;
+  animation-name:bubble-float;
+  animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite;
+  transition:transform .3s var(--ease-soft), box-shadow .3s;
+}
+
+.photo-bubble:hover, .photo-bubble:focus-visible{
+  box-shadow:0 0 0 4px var(--blush-500), 0 18px 34px rgba(242,79,119,.35);
+  z-index:6;
+}
+
+.photo-bubble img{
+  width:100%; height:100%; object-fit:cover;
+}
+
+.photo-bubble .placeholder-face{
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.8rem;
+  color:#fff;
+}
+
+@keyframes bubble-float{
+  0%,100%{ transform:translate(var(--tx,0), var(--ty,0)) rotate(var(--rot,0deg)); }
+  50%{ transform:translate(var(--tx,0), calc(var(--ty,0) - 14px)) rotate(calc(var(--rot,0deg) + 4deg)); }
+}
+
+/* literal circular orbit motion (used on pages/orbit.html) */
+.orbit-ring{
+  position:absolute;
+  top:50%; left:50%;
+  width:1px; height:1px;
+  animation:spin linear infinite;
+}
+.orbit-ring .photo-bubble{
+  position:absolute;
+  top:0; left:0;
+  animation:none !important;
+}
+@keyframes spin{
+  from{ transform:translate(-50%,-50%) rotate(0deg); }
+  to{ transform:translate(-50%,-50%) rotate(360deg); }
+}
+.orbit-ring .photo-bubble{
+  animation:counter-spin var(--ring-duration, 30s) linear infinite;
+}
+@keyframes counter-spin{
+  from{ transform:rotate(0deg); }
+  to{ transform:rotate(-360deg); }
+}
+
+.gallery-caption{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  margin-top:8px;
+  color:var(--blush-700);
+  font-size:.98rem;
+  font-weight:500;
+}
+.gallery-caption .pin{ margin-right:6px; }
+
+/* lightbox modal */
+.lightbox{
+  position:fixed; inset:0;
+  background:rgba(74,53,64,.55);
+  backdrop-filter:blur(3px);
+  display:flex; align-items:center; justify-content:center;
+  z-index:100;
+  opacity:0; pointer-events:none;
+  transition:opacity .25s var(--ease-soft);
+  padding:20px;
+}
+.lightbox.open{ opacity:1; pointer-events:auto; }
+
+.lightbox-card{
+  background:#fff;
+  border-radius:var(--radius-md);
+  max-width:340px;
+  width:100%;
+  padding:18px;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+  transform:scale(.9);
+  transition:transform .25s var(--ease-soft);
+}
+.lightbox.open .lightbox-card{ transform:scale(1); }
+
+.lightbox-photo{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  background:linear-gradient(160deg, var(--blush-200), var(--blush-400));
+  display:flex; align-items:center; justify-content:center;
+  font-size:3rem;
+  color:#fff;
+  margin-bottom:14px;
+}
+.lightbox-photo img{ width:100%; height:100%; object-fit:cover; }
+
+.lightbox-caption{ font-weight:600; color:var(--ink); margin-bottom:16px; }
+
+@media (max-width:520px){
+  .orbit-stage{ height:56vh; min-height:320px; }
+}
